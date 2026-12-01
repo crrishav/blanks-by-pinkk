@@ -34,13 +34,19 @@
 		lawful basis. Card details are entered on Stripe's page and never reach us.
 	</li>
 	<li>
+		<strong>Email updates:</strong> if you sign up, your email address and when you signed up, used
+		to send you news about new pieces and restocks. Our lawful basis is your consent. You can
+		unsubscribe at any time by replying to any of our emails or writing to <Detail name="email" />,
+		and we then delete your address from the list.
+	</li>
+	<li>
 		<strong>Messages you send us:</strong> your name, email address and what you write, used to
 		answer you. Our lawful basis is our legitimate interest in replying, or taking steps you ask for
 		before a contract.
 	</li>
 </ul>
 <p>
-	The email sign-up box on the shop does not send or save what you type. We use no advertising or analytics trackers, we do not sell personal data, and we
+	We use no advertising or analytics trackers, we do not sell personal data, and we
 	make no automated decisions about you. We will update this policy before any of that changes.
 </p>
 <p>
@@ -74,7 +80,7 @@
 <p>
 	Messages are kept for as long as needed to deal with them and any follow-up, normally no more than
 	two years, unless the law requires longer. Order records are kept for six years after the end of
-	the tax year of the order, as UK tax law requires. Hosting logs are kept for the periods set by Cloudflare.
+	the tax year of the order, as UK tax law requires. Email sign-ups are kept until you unsubscribe. Hosting logs are kept for the periods set by Cloudflare.
 </p>
 
 <h2>Your rights</h2>
