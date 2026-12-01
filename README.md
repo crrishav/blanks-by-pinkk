@@ -1,0 +1,85 @@
+# Blanks By Pinkk
+
+A storefront modelled on yeezy.com, built with SvelteKit and Tailwind.
+It is not affiliated with YZY. Online checkout stays closed until a live Stripe key is set.
+
+```sh
+npm install
+npm run dev
+```
+
+## Products
+
+The catalogue is `src/lib/data/catalog.json`. Prices and sizes there are placeholders.
+
+- `images`: photo names without the extension, the front first and then the back shown
+  on hover.
+- `colors`: leave empty for a standalone card.
+
+To add or change photos, put square-framed WebP files with a transparent background in
+`media/products-original/` (front and back framed the same way, so the hover swap
+lines up) and run `scripts/build-product-photos.sh`. It brightens them and writes
+three sizes into `src/lib/assets/products/`. The brightness values are at the top of
+the script.
+
+## Background video
+
+`media/background-original.mp4` is the source. `scripts/build-video.sh` writes the
+copies in `src/lib/assets/video/`: wide and phone (9:16), each as AV1 and H.264, plus
+a still image. The loop trims two repeated end frames and there is no sound track. How
+strongly the video shows is the `opacity` class in `Background.svelte`.
+
+## Loading
+
+Pages are built ahead of time. The product photos load first; the video and the back
+views start only after the page has finished loading. Visitors who ask for reduced
+motion or data saving get the still image instead of the video.
+
+## Policy pages
+
+The pages in `src/routes/(legal)/` are written for UK consumers. Fill in your business
+details in `src/lib/business.js`; anything left in square brackets shows highlighted on
+the pages, and the shop does not link to them until none are left. Update the pages (and `lastUpdated`) before adding checkout, email sign-up,
+analytics or any other new use of personal data.
+
+## Hosting
+
+The site is static files served by Cloudflare at blanksbypinkk.com. Settings are in
+`wrangler.jsonc`, and caching headers in `static/_headers`. `worker/index.js` redirects to HTTPS,
+keeps Cloudflare's analytics script off the pages and lets the video play on iPhones. To publish changes:
+
+```sh
+npx wrangler login   # once
+npm run deploy
+```
+
+## Checkout
+
+The cart sends the customer to Stripe Checkout; `worker/checkout.js` creates the payment,
+taking prices from the catalogue. Delivery charges are in `src/lib/pricing.js`.
+
+To try it on this computer, put a test key in `.dev.vars` (never commit it) as
+`STRIPE_SECRET_KEY=sk_test_...`, run `npm run preview:cf` and open
+http://localhost:8787. `npm run dev` has no checkout service. To open it on the live
+site, set a live key with `npx wrangler secret put STRIPE_SECRET_KEY`, after updating
+the policy pages.
+
+## Orders in the dashboard
+
+`worker/orders.js` takes Stripe's notice of a paid order and sends it to the Kazi dashboard
+(Production page, "Website"). In Stripe, add a webhook for
+`https://blanksbypinkk.com/api/stripe-webhook` with the events
+`checkout.session.completed` and `checkout.session.async_payment_succeeded`, then set its
+signing secret with `npx wrangler secret put STRIPE_WEBHOOK_SECRET`.
+
+## Font
+
+The whole site uses Questrial (SIL Open Font License), bundled through
+`@fontsource/questrial`. It comes in regular weight only.
+
+## Layout
+
+The layout follows screenshots of the original taken on 2026-11-30. The product
+information panel, mobile product page, mobile zoom and page transitions were not
+captured and are approximated. The checkout form
+(express pay, contact, address and card fields) is deliberately left out.

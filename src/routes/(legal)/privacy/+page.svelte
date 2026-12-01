@@ -1,0 +1,80 @@
+<script>
+	import Detail from '../../../lib/components/Detail.svelte';
+</script>
+
+<svelte:head><title>Privacy Policy | Blanks By Pinkk</title></svelte:head>
+
+<h1>Privacy Policy</h1>
+<p>
+	This explains how personal data is handled under the UK General Data Protection Regulation and the
+	Data Protection Act 2018. The data controller is <Detail name="legalName" /> of
+	<Detail name="address" />. Contact us about privacy at <Detail name="email" />.
+</p>
+
+<h2>What we collect, and why</h2>
+<ul>
+	<li>
+		<strong>Technical data when you visit:</strong> your IP address, the approximate location it
+		suggests, your browser and device, and the pages requested. Our hosting provider processes this
+		to deliver the website and keep it secure. Our lawful basis is our legitimate interest in running
+		a working, secure website.
+	</li>
+	<li>
+		<strong>Messages you send us:</strong> your name, email address and what you write, used to
+		answer you. Our lawful basis is our legitimate interest in replying, or taking steps you ask for
+		before a contract.
+	</li>
+</ul>
+<p>
+	We do not take orders or payments yet. The email sign-up box on the shop does not send or save
+	what you type. We use no advertising or analytics trackers, we do not sell personal data, and we
+	make no automated decisions about you. We will update this policy before any of that changes.
+</p>
+<p>
+	Your cart is saved only in your own browser and is not sent to us. See our
+	<a href="/cookies">Cookie Policy</a>.
+</p>
+
+<h2>Who receives it</h2>
+<p>
+	Cloudflare, Inc., a company in the United States, hosts this website. It handles visitor data to provide
+	and secure the service, as described in its
+	<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>. Our email
+	provider handles messages you send us. We may also share data where the law requires it.
+</p>
+
+<h2>Transfers outside the UK</h2>
+<p>
+	Data processed by Cloudflare may be transferred to the United States and other countries.
+	Cloudflare states that it is certified under the UK Extension to the EU-US Data Privacy Framework, which UK law recognises as
+	giving adequate protection to certified organisations.
+</p>
+
+<h2>How long we keep it</h2>
+<p>
+	Messages are kept for as long as needed to deal with them and any follow-up, normally no more than
+	two years, unless the law requires longer. Hosting logs are kept for the periods set by Cloudflare.
+</p>
+
+<h2>Your rights</h2>
+<p>You can ask us to:</p>
+<ul>
+	<li>give you a copy of your personal data;</li>
+	<li>correct it, delete it or limit how we use it;</li>
+	<li>transfer data you gave us to you or another organisation;</li>
+	<li>stop using it where we rely on legitimate interests (you can object);</li>
+	<li>stop sending you marketing, at any time.</li>
+</ul>
+<p>
+	Some rights apply only in certain cases. Email <Detail name="email" />. We normally reply within
+	one month, and there is usually no charge.
+</p>
+
+<h2 id="complaints">Complaints</h2>
+<p>
+	If you are unhappy with how we have used your data, email <Detail name="email" /> with the subject
+	"Data protection complaint". We will acknowledge it within 30 days, look into it without undue
+	delay and tell you the outcome. You can also complain to the UK regulator, the Information
+	Commission (ICO), at
+	<a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a>.
+</p>

@@ -1,0 +1,29 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "blanks-by-pinkk-store",
+	"compatibility_date": "2026-11-27",
+	// Static files, with a little server code in front of the pages and the video.
+	"main": "./worker/index.js",
+	"assets": {
+		"directory": "./build",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		// Scripts, styles, photos and fonts skip the code, to stay well within the free allowance.
+		"run_worker_first": [
+			"/*",
+			"!/_app/immutable/chunks/*",
+			"!/_app/immutable/entry/*",
+			"!/_app/immutable/nodes/*",
+			"!/_app/immutable/assets/*.css",
+			"!/_app/immutable/assets/*.webp",
+			"!/_app/immutable/assets/*.woff",
+			"!/_app/immutable/assets/*.woff2"
+		]
+	},
+	"routes": [
+		{ "pattern": "blanksbypinkk.com", "custom_domain": true },
+		{ "pattern": "www.blanksbypinkk.com", "custom_domain": true }
+	],
+	"workers_dev": false,
+	"preview_urls": false
+}

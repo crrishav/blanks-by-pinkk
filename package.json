@@ -1,0 +1,26 @@
+{
+  "name": "blanks-by-pinkk",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "preview:cf": "vite build && wrangler dev --local-upstream localhost:8787",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "svelte": "^5.59.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0",
+    "wrangler": "^4.169.1"
+  },
+  "dependencies": {
+    "@fontsource/questrial": "^5.3.0"
+  }
+}

@@ -1,2 +1,7 @@
-# old demo products, kept locally only
-_previous/
+node_modules/
+.svelte-kit/
+build/
+.vercel
+.env*
+.wrangler/
+.dev.vars
