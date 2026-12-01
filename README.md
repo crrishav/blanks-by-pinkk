@@ -82,13 +82,57 @@ Before setting a live key:
 - The back link on Stripe's page goes to the home page with the cart closed
   (`cancel_url` in `worker/checkout.js`).
 
+## Order tracker
+
+`/admin` lists every paid order straight from Stripe: customer, address, items, what was paid,
+Stripe's fee and the net, refunds, and the Kazi dashboard number with a link to the dashboard.
+It also totals what still has to be sent by product and size, marks an order sent with the
+carrier and tracking number (Royal Mail gets a tracking link automatically) and can email the
+customer, resends an order the dashboard missed, and exports a CSV for the accounts. Whatever the
+shop adds to an order is kept in the Stripe payment's metadata, so there is no database.
+
+It needs `npx wrangler secret put ADMIN_PASSWORD` (at least 16 characters). The Stripe key then
+needs these permissions if it is a restricted key: Checkout Sessions write, PaymentIntents
+write, Charges read and Balance transactions read.
+
+## Email
+
+- `hello@blanksbypinkk.com`: Cloudflare Email Routing forwards it to a personal inbox
+  (Email > Email Routing in the Cloudflare dashboard, which also adds the MX and SPF records).
+- Receipts: Stripe emails the customer a receipt for every payment. Turn this on under Settings >
+  Customer emails > Successful payments; the Terms rely on it.
+- Shop emails (dispatch notices, new-order alerts to the owner) go through Resend. Verify
+  `blanksbypinkk.com` in Resend, then set `RESEND_API_KEY` (secret), and `MAIL_FROM` such as
+  `Blanks By Pinkk <orders@blanksbypinkk.com>` and `ORDER_ALERT_TO` (the owner's inbox) as
+  variables. Without them nothing is sent and the tracker says so.
+
+## Email sign-ups
+
+The "Receive website updates" box keeps addresses in a KV namespace and shows them in the
+tracker. It is hidden until the namespace exists:
+
+```sh
+npx wrangler kv namespace create SIGNUPS
+```
+
+then add the printed binding to `wrangler.jsonc` under `kv_namespaces`.
+
+## Test
+
+`npm run test:e2e` builds the site and runs a customer through it under `wrangler dev`: sign-up,
+buying a hoodie, the paid order reaching the dashboard and the owner, then the tracker marking it
+sent and emailing the customer. Stripe, the dashboard and Resend are replaced by
+`tests/e2e/stand-in.mjs`, so nothing real is charged or sent. The first run needs
+`npx playwright install chromium`.
+
 ## Orders in the dashboard
 
 `worker/orders.js` takes Stripe's notice of a paid order and sends it to the Kazi dashboard
 (Production page, "Website"). In Stripe, add a webhook for
 `https://blanksbypinkk.com/api/stripe-webhook` with the events
 `checkout.session.completed` and `checkout.session.async_payment_succeeded`, then set its
-signing secret with `npx wrangler secret put STRIPE_WEBHOOK_SECRET`.
+signing secret with `npx wrangler secret put STRIPE_WEBHOOK_SECRET`. Once the dashboard has an order, its
+number (WEB-...) is written onto the Stripe payment, where the order tracker shows it.
 
 ## Font
 

@@ -3,14 +3,17 @@
  *
  * - Sends http:// visitors to https://.
  * - Takes payments (see `checkout.js`) and passes paid orders on (see `orders.js`).
+ * - Serves the order tracker's data (see `admin.js`) and the email sign-up (see `signups.js`).
  * - Marks pages `no-transform`, which stops Cloudflare adding its analytics script to them.
  *   The Privacy and Cookie pages say the site has no analytics.
  * - Serves the video a piece at a time. Safari, including every iPhone browser, asks for
  *   it that way and may not play it otherwise, but Cloudflare's static file serving sends
  *   the whole file.
  */
+import { admin } from './admin.js';
 import { checkout } from './checkout.js';
 import { stripeWebhook } from './orders.js';
+import { subscribe } from './signups.js';
 
 export default {
 	async fetch(request, env) {
@@ -22,6 +25,8 @@ export default {
 
 		if (url.pathname === '/api/checkout') return checkout(request, env);
 		if (url.pathname === '/api/stripe-webhook') return stripeWebhook(request, env);
+		if (url.pathname === '/api/subscribe') return subscribe(request, env);
+		if (url.pathname.startsWith('/api/admin/')) return admin(request, env);
 		if (url.pathname.endsWith('.mp4')) return video(request, env);
 
 		const response = await env.ASSETS.fetch(request);
@@ -29,6 +34,7 @@ export default {
 
 		const page = new Response(response.body, response);
 		page.headers.set('cache-control', 'public, max-age=0, must-revalidate, no-transform');
+		if (url.pathname.startsWith('/admin')) page.headers.set('x-robots-tag', 'noindex');
 		return page;
 	}
 };

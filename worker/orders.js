@@ -7,12 +7,17 @@
  * later (for up to three days, in live mode). The dashboard keeps one order per `key`, so a
  * repeat never makes a second order.
  *
+ * Once stored, the dashboard's order number is written onto the Stripe payment (`kazi_ref`), where
+ * the order tracker shows it, and a new order is emailed to `ORDER_ALERT_TO` if email is set up.
+ *
  * Secrets: `STRIPE_WEBHOOK_SECRET`, and optionally `DASHBOARD_REPLAY_SECRET` (the dashboard's
  * `WEBSITE_ORDERS_REPLAY_SECRET`) to lift its hourly limits. Test payments are not passed
  * on unless `DASHBOARD_SEND_TEST` is "1".
  */
 import catalog from '../src/lib/data/catalog.json' with { type: 'json' };
 import { money } from '../src/lib/pricing.js';
+import { sendMail } from './mail.js';
+import { setPaymentMetadata, stripeKey } from './stripe.js';
 
 const DASHBOARD = 'https://kazimfg.com.np';
 const PAID_EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
@@ -55,7 +60,7 @@ async function orderKey(sessionId) {
 }
 
 /** The cart as written into the payment by `checkout.js`: "id:size:qty,…". */
-function readCart(text) {
+export function readCart(text) {
 	return text.split(',').map((entry) => {
 		const [id, size, qty] = entry.split(':');
 		const product = catalog.products.find((p) => p.id === id);
@@ -146,21 +151,64 @@ export async function stripeWebhook(request, env) {
 	const test = !event.livemode;
 	if (test && env.DASHBOARD_SEND_TEST !== '1') return new Response('Test payment not sent on');
 
-	const headers = { 'content-type': 'application/json' };
-	if (env.DASHBOARD_REPLAY_SECRET) headers['x-replay-secret'] = env.DASHBOARD_REPLAY_SECRET;
 	try {
-		const response = await fetch(`${env.DASHBOARD_URL || DASHBOARD}/api/website-orders`, {
-			method: 'POST',
-			headers,
-			body: JSON.stringify(await dashboardOrder(session, test))
-		});
-		const result = await response.json();
-		if (!response.ok || result.ok !== true) {
-			throw new Error(`Dashboard ${response.status}: ${result.field ?? ''} ${result.error}`);
-		}
-		return new Response(`Stored as ${result.ref}`);
+		const stored = await sendToDashboard(env, session, test);
+		await recordOrder(request, env, session, stored);
+		return new Response(`Stored as ${stored.ref}`);
 	} catch (error) {
 		console.error(`Order ${session.id} did not reach the dashboard.`, error);
 		return new Response('The dashboard did not take the order', { status: 502 });
+	}
+}
+
+/** Sends a paid order to the dashboard. The same payment always gives the same dashboard order. */
+export async function sendToDashboard(env, session, test) {
+	const headers = { 'content-type': 'application/json' };
+	if (env.DASHBOARD_REPLAY_SECRET) headers['x-replay-secret'] = env.DASHBOARD_REPLAY_SECRET;
+	const response = await fetch(`${env.DASHBOARD_URL || DASHBOARD}/api/website-orders`, {
+		method: 'POST',
+		headers,
+		body: JSON.stringify(await dashboardOrder(session, test))
+	});
+	const result = await response.json();
+	if (!response.ok || result.ok !== true) {
+		throw new Error(`Dashboard ${response.status}: ${result.field ?? ''} ${result.error}`);
+	}
+	return { ref: result.ref, duplicate: result.duplicate === true };
+}
+
+/**
+ * Tells the shop owner, then notes the dashboard number on the payment. A failed note is answered
+ * with an error, so Stripe sends the order again; the dashboard keeps it as one order, and the
+ * owner is told only the first time.
+ */
+async function recordOrder(request, env, session, stored) {
+	if (!stored.duplicate && env.ORDER_ALERT_TO) await alertOwner(request, env, session, stored);
+	const key = stripeKey(env, new URL(request.url));
+	if (key && session.payment_intent) {
+		await setPaymentMetadata(env, key, session.payment_intent, { kazi_ref: stored.ref });
+	}
+}
+
+async function alertOwner(request, env, session, stored) {
+	const lines = readCart(session.metadata.cart);
+	const customer = session.customer_details ?? {};
+	try {
+		await sendMail(env, {
+			to: env.ORDER_ALERT_TO,
+			subject: `New order ${stored.ref}: ${money(session.amount_total)}`,
+			text: [
+				`${customer.name ?? 'A customer'} (${customer.email ?? 'no email'}) paid ${money(session.amount_total)}.`,
+				'',
+				...lines.map((l) => `${l.name}, size ${l.size} x ${l.qty}`),
+				'',
+				`Kazi dashboard: ${stored.ref}`,
+				`Orders: https://${new URL(request.url).host}/admin`
+			].join('\n'),
+			replyTo: customer.email
+		});
+	} catch (error) {
+		// The order itself is safe; a missed alert should not make Stripe resend it.
+		console.error('Order alert not sent', error);
 	}
 }
