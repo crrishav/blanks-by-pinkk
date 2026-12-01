@@ -11,20 +11,13 @@
  */
 import catalog from '../src/lib/data/catalog.json' with { type: 'json' };
 import { deliveryFor } from '../src/lib/pricing.js';
+import { stripe, stripeKey } from './stripe.js';
 
-const SESSIONS = 'https://api.stripe.com/v1/checkout/sessions';
 const MAX_LINES = 20;
 const MAX_QTY = 10;
 
 const reply = (body, status = 200) =>
 	Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
-
-function stripeKey(env, url) {
-	const key = env.STRIPE_SECRET_KEY;
-	if (!key) return null;
-	const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
-	return local || /^(sk|rk)_live_/.test(key) ? key : null;
-}
 
 /** The cart as sent by the browser, priced from the catalogue. Null if anything is off. */
 function priceCart(items) {
@@ -54,6 +47,8 @@ function sessionParams(lines, origin) {
 		// Read back by `orders.js` once the order is paid.
 		'metadata[shop]': 'blanksbypinkk',
 		'metadata[cart]': lines.map((line) => `${line.id}:${line.size}:${line.qty}`).join(','),
+		// The payment carries the shop name too, so the order tracker can find it from either side.
+		'payment_intent_data[metadata][shop]': 'blanksbypinkk',
 		success_url: `${origin}/order-complete?session_id={CHECKOUT_SESSION_ID}`,
 		cancel_url: `${origin}/`,
 		allow_promotion_codes: 'true',
@@ -76,17 +71,6 @@ function sessionParams(lines, origin) {
 	return params;
 }
 
-async function stripe(key, address, body) {
-	const response = await fetch(address, {
-		method: body ? 'POST' : 'GET',
-		headers: { authorization: `Bearer ${key}` },
-		body
-	});
-	const data = await response.json();
-	if (!response.ok) throw new Error(`Stripe ${response.status}: ${data.error?.message}`);
-	return data;
-}
-
 export async function checkout(request, env) {
 	const url = new URL(request.url);
 	const key = stripeKey(env, url);
@@ -96,7 +80,7 @@ export async function checkout(request, env) {
 			const id = url.searchParams.get('session_id');
 			if (id === null) return reply({ open: Boolean(key) });
 			if (!key || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return reply({ error: 'Not found' }, 404);
-			const session = await stripe(key, `${SESSIONS}/${id}`);
+			const session = await stripe(env, key, `checkout/sessions/${id}`);
 			// Only the outcome: the session also holds the customer's name and address.
 			return reply({
 				complete: session.status === 'complete',
@@ -112,7 +96,7 @@ export async function checkout(request, env) {
 		const lines = priceCart((await request.json().catch(() => null))?.items);
 		if (!lines) return reply({ error: 'Something in your cart is no longer available' }, 400);
 
-		const session = await stripe(key, SESSIONS, sessionParams(lines, url.origin));
+		const session = await stripe(env, key, 'checkout/sessions', sessionParams(lines, url.origin));
 		return reply({ url: session.url });
 	} catch (error) {
 		console.error(error);
