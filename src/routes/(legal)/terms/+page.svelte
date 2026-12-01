@@ -12,9 +12,14 @@
 
 <h2>Orders</h2>
 <p>
-	Online checkout is not open yet, so no order can be placed through this website. Before it opens
-	we will add how to order and pay, how to correct mistakes before ordering, and how we confirm your
-	order. The sale terms below will apply to orders we accept.
+	Add items to your cart and choose Checkout. You then enter your email address, delivery address
+	and card details on a secure payment page run by Stripe, our payment provider. Before you pay you
+	can check your order and the total, go back to change your cart, and correct your address.
+</p>
+<p>
+	When your payment goes through, Stripe emails you a receipt. That receipt is our acceptance of
+	your order and forms the contract between us. If we then find we cannot supply an item, we will
+	tell you and refund you in full for it. These terms are available in English only.
 </p>
 
 <h2>Products and prices</h2>
