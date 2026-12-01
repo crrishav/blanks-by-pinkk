@@ -46,7 +46,10 @@ analytics or any other new use of personal data.
 
 The site is static files served by Cloudflare at blanksbypinkk.com. Settings are in
 `wrangler.jsonc`, and caching headers in `static/_headers`. `worker/index.js` redirects to HTTPS,
-keeps Cloudflare's analytics script off the pages and lets the video play on iPhones. To publish changes:
+keeps Cloudflare's analytics script off the pages and lets the video play on iPhones.
+
+Pushing to `main` publishes the site: Cloudflare builds it from GitHub (settings under the
+Worker's Builds section). To publish from this computer instead:
 
 ```sh
 npx wrangler login   # once
