@@ -35,6 +35,14 @@ Pages are built ahead of time. The product photos load first; the video and the 
 views start only after the page has finished loading. Visitors who ask for reduced
 motion or data saving get the still image instead of the video.
 
+## Going back
+
+The `<` buttons return to where the visitor came from, using `src/lib/history.js`; visitors
+who landed straight on a page go to the shop. The cart and colour views are history entries
+of their own. Switching between policies from their bottom menu replaces the entry, so one
+step back leaves the policy pages. Grid and cart scroll positions and the product photo
+are restored on the way back.
+
 ## Policy pages
 
 The pages in `src/routes/(legal)/` are written for UK consumers. Fill in your business
@@ -64,8 +72,15 @@ taking prices from the catalogue. Delivery charges are in `src/lib/pricing.js`.
 To try it on this computer, put a test key in `.dev.vars` (never commit it) as
 `STRIPE_SECRET_KEY=sk_test_...`, run `npm run preview:cf` and open
 http://localhost:8787. `npm run dev` has no checkout service. To open it on the live
-site, set a live key with `npx wrangler secret put STRIPE_SECRET_KEY`, after updating
-the policy pages.
+site, set a live key with `npx wrangler secret put STRIPE_SECRET_KEY`.
+
+Before setting a live key:
+
+- Make a test payment from start to finish.
+- Replace the placeholder prices and sizes in the catalogue. Stock is not tracked.
+- Update the Terms, Privacy and Delivery pages, which still say no orders are taken.
+- The back link on Stripe's page goes to the home page with the cart closed
+  (`cancel_url` in `worker/checkout.js`).
 
 ## Orders in the dashboard
 
@@ -84,5 +99,5 @@ The whole site uses Questrial (SIL Open Font License), bundled through
 
 The layout follows screenshots of the original taken on 2026-11-30. The product
 information panel, mobile product page, mobile zoom and page transitions were not
-captured and are approximated. The checkout form
-(express pay, contact, address and card fields) is deliberately left out.
+captured and are approximated. The original's checkout form
+(express pay, contact, address and card fields) is not copied; Stripe's page does that job.
