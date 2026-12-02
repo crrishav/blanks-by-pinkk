@@ -35,7 +35,7 @@
 		aria-label="Product images"
 	>
 		{#each product.images as image, i (i)}
-			<div class="relative aspect-[4/5] w-full flex-none snap-start bg-[#f3f3f1]">
+			<div class="relative aspect-[4/5] w-full flex-none snap-start">
 				<img
 					class="absolute inset-0 h-full w-full object-contain p-[10%] select-none"
 					sizes="(max-width: 767px) 100vw, 60vw"
