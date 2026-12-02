@@ -1,4 +1,5 @@
 <script>
+	import Footer from '../../../../lib/components/Footer.svelte';
 	import ProductDetail from '../../../../lib/components/ProductDetail.svelte';
 
 	let { data } = $props();
@@ -15,3 +16,5 @@
 {#key data.product.id}
 	<ProductDetail product={data.product} />
 {/key}
+
+<Footer />

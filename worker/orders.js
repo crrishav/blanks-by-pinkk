@@ -13,12 +13,12 @@
  */
 import catalog from '../src/lib/data/catalog.json' with { type: 'json' };
 import { money } from '../src/lib/pricing.js';
+import { SWATCHES } from '../src/lib/swatches.js';
 
 const DASHBOARD = 'https://kazimfg.com.np';
 const PAID_EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
 /** The dashboard takes at most this many item lines. */
 const MAX_ITEMS = 10;
-const SWATCHES = { Burgundy: '#7B1E2B', Brown: '#6F4A2F', Black: '#111111', Grey: '#BFBFBA' };
 
 const encoder = new TextEncoder();
 const hex = (text) => Uint8Array.from(text.match(/../g) ?? [], (pair) => parseInt(pair, 16));
