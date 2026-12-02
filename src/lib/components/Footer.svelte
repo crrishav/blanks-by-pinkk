@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { shopPolicies } from '../policies.js';
+	import { toggleLook } from '../look.svelte.js';
 
 	let signupOpen = $state(false);
 	let email = $state('');
@@ -72,6 +73,7 @@
 	<nav aria-label="Customer care">
 		<ul class="flex flex-col gap-1.5 md:items-end">
 			<li><a class="hover:opacity-60" href="/embroidery">Custom embroidery</a></li>
+			<li><button class="hover:opacity-60" onclick={toggleLook}>Original design</button></li>
 			{#each shopPolicies as { href, label } (href)}
 				<li><a class="capitalize hover:opacity-60" {href}>{label.toLowerCase()}</a></li>
 			{/each}

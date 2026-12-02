@@ -32,3 +32,16 @@ export const getBySlug = (slug) => bySlug.get(slug);
 
 /** Every colourway of a product, in catalogue order, the product itself included. */
 export const colourways = (product) => products.filter((p) => p.group === product.group);
+
+/**
+ * Original design only: all colourways grouped behind one grid card, with `leadId` first. A
+ * product with an empty `colors` list stands alone and opens its page directly.
+ */
+export function getVariants(leadId) {
+	const lead = byId.get(leadId);
+	if (!lead) return [];
+	const rest = lead.colors
+		.map((c) => byId.get(c.id))
+		.filter((p) => p && p.id !== lead.id && p.group === lead.group);
+	return [lead, ...rest];
+}

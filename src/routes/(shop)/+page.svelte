@@ -1,8 +1,9 @@
 <script>
 	import { products } from '../../lib/catalog.js';
+	import { look } from '../../lib/look.svelte.js';
 	import ProductGrid from '../../lib/components/ProductGrid.svelte';
-	import Hero from '../../lib/components/Hero.svelte';
 	import Footer from '../../lib/components/Footer.svelte';
+	import OriginalHome from '../../lib/original/Home.svelte';
 </script>
 
 <svelte:head>
@@ -12,11 +13,13 @@
 	/>
 </svelte:head>
 
-<Hero />
+{#if look.original}
+	<OriginalHome />
+{:else}
+	<section class="pt-8 md:pt-12" aria-labelledby="collection">
+		<h1 id="collection" class="px-4 pb-4 text-[13px] md:px-6">HD-01 Hoodie</h1>
+		<ProductGrid items={products} />
+	</section>
 
-<section class="pt-10" aria-labelledby="collection">
-	<h1 id="collection" class="px-4 pb-4 text-[13px] md:px-6">HD-01 Hoodie</h1>
-	<ProductGrid items={products} />
-</section>
-
-<Footer />
+	<Footer />
+{/if}

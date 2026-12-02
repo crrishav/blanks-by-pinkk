@@ -10,6 +10,15 @@
 		<link rel="icon" type="image/png" sizes="32x32" href="%sveltekit.assets%/favicon-32.png" />
 		<link rel="icon" type="image/png" sizes="192x192" href="%sveltekit.assets%/icon-192.png" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<script>
+			// Hide the page until the visitor's chosen design (see src/lib/look.svelte.js) is in place.
+			try {
+				if (localStorage.getItem('look') === 'original') document.documentElement.dataset.look = 'original';
+			} catch {}
+		</script>
+		<style>
+			html[data-look='original']:not([data-look-ready]) body { visibility: hidden; }
+		</style>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

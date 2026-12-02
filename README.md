@@ -22,11 +22,14 @@ lines up) and run `scripts/build-product-photos.sh`. It brightens them and write
 three sizes into `src/lib/assets/products/`. The brightness values are at the top of
 the script.
 
-## Banner
+## Two designs
 
-The shop page opens with a still frame of the brand video (`Hero.svelte`); phones get the 9:16
-crop. `media/background-original.mp4` and `scripts/build-video.sh` are kept for making those
-stills again.
+The shop has two designs and a switch between them in the footer ("Original design" / "New
+design"). The original (video behind the hoodies, the "+" zoom, the full-screen cart) lives in
+`src/lib/original/` exactly as it was first built; the current one is in `src/lib/components/`.
+Each visitor's choice is kept in their browser (`src/lib/look.svelte.js`), and `app.html` hides
+the page until the chosen design is in place so the other never flashes. New visitors get the
+current design. The original covers the shop and product pages; other pages use the current one.
 
 ## Custom embroidery
 
