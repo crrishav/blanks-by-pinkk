@@ -75,6 +75,8 @@ after(async () => {
 
 test('sign up, buy, track and dispatch', async () => {
 	const page = await browser.newPage();
+	// The welcome popup has its own test below; here it is treated as already seen.
+	await page.addInitScript(() => localStorage.setItem('promo-seen', '1'));
 	const errors = [];
 	page.on('pageerror', (e) => errors.push(e.message));
 
@@ -140,3 +142,18 @@ test('sign up, buy, track and dispatch', async () => {
 
 	assert.deepEqual(errors, []);
 });
+
+test('welcome popup asks for an email, then shows the code', async () => {
+	const page = await browser.newPage();
+	await page.goto(SHOP);
+	const dialog = page.getByRole('dialog', { name: '10% off' });
+	await dialog.waitFor({ timeout: 8000 });
+	await dialog.getByLabel('Email address').fill('popup@example.com');
+	await dialog.getByRole('button', { name: 'Get the code' }).click();
+	await dialog.getByRole('button', { name: 'Copy code PINKK10' }).waitFor();
+	await page.keyboard.press('Escape');
+	await page.reload();
+	await page.waitForTimeout(5000);
+	assert.equal(await page.getByRole('dialog', { name: '10% off' }).count(), 0);
+});
+
