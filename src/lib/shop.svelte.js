@@ -5,26 +5,11 @@ import { getProduct } from './catalog.js';
 const CART_KEY = 'cart';
 
 export const shop = $state({
-	zoomed: false,
-	popupClosed: false,
 	/** @type {{ id: string, size: string, qty: number }[]} */
 	cart: []
 });
 
-/** Remembered scroll positions, so going back lands where you left. */
-export const scrollPositions = new Map();
-
-/** Attachment that saves an element's scroll position under `key` and restores it. */
-export function keepScroll(key) {
-	return (node) => {
-		node.scrollTop = scrollPositions.get(key) ?? 0;
-		const save = () => scrollPositions.set(key, node.scrollTop);
-		node.addEventListener('scroll', save, { passive: true });
-		return () => node.removeEventListener('scroll', save);
-	};
-}
-
-/** Show the cart or a colour view over the current URL, as a new history entry. */
+/** Show the bag over the current page, as a history entry of its own so Back closes it. */
 export function openView(state) {
 	goto(page.url.pathname, { state, shallow: true, persistState: true });
 }
