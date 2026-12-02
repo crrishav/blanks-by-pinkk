@@ -7,7 +7,7 @@
 	const count = $derived(shop.cart.reduce((n, line) => n + line.qty, 0));
 </script>
 
-<header class="sticky top-0 z-40 grid h-12 grid-cols-[1fr_auto_1fr] items-center px-4 text-[13px] md:px-6">
+<header class="sticky top-0 z-40 grid h-12 grid-cols-[1fr_auto_1fr] items-center bg-white px-4 text-[13px] md:px-6">
 	<nav class="flex gap-5" aria-label="Main">
 		<a href="/" class="hover:opacity-60">Shop</a>
 		<a href="/contact" class="hover:opacity-60">Info</a>

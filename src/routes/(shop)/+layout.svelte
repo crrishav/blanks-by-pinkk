@@ -3,7 +3,6 @@
 	import { openView } from '../../lib/shop.svelte.js';
 	import Header from '../../lib/components/Header.svelte';
 	import Cart from '../../lib/components/Cart.svelte';
-	import Background from '../../lib/components/Background.svelte';
 
 	let { children } = $props();
 
@@ -15,8 +14,7 @@
 	}
 </script>
 
-<div class="relative isolate min-h-dvh text-black">
-	<Background />
+<div class="min-h-dvh bg-white text-black">
 	<Header onbag={toggleBag} />
 	<main>{@render children()}</main>
 	{#if bagOpen}
