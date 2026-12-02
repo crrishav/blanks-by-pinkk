@@ -22,12 +22,20 @@ lines up) and run `scripts/build-product-photos.sh`. It brightens them and write
 three sizes into `src/lib/assets/products/`. The brightness values are at the top of
 the script.
 
-## Background video
+## Banner
 
-`media/background-original.mp4` is the source. `scripts/build-video.sh` writes the
-copies in `src/lib/assets/video/`: wide and phone (9:16), each as AV1 and H.264, plus
-a still image. The loop trims two repeated end frames and there is no sound track. How
-The video is the banner at the top of the shop page (`Hero.svelte`).
+The shop page opens with a still frame of the brand video (`Hero.svelte`); phones get the 9:16
+crop. `media/background-original.mp4` and `scripts/build-video.sh` are kept for making those
+stills again.
+
+## Custom embroidery
+
+`/embroidery` (linked from every product page and the footer) takes a request: colour, quantity,
+placement, notes and optional artwork (PNG, JPEG, WebP or PDF, up to 3 MB). `worker/embroidery.js`
+checks it and passes it to the Kazi dashboard as a quote with the service "Embroidery (Blanks By
+Pinkk)", where it shows on the Production page under "Website" with the artwork attached. The
+dashboard limits requests to 10 an hour from one address; every request from this site reaches
+it from Cloudflare, so in practice that is 10 an hour for the whole shop.
 
 ## Loading
 

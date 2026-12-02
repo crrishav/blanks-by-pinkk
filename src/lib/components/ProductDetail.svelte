@@ -113,6 +113,7 @@
 				{size ? 'Add to bag' : 'Select a size'}
 			</button>
 		{/if}
+		<a class="-mt-4 self-start text-[12px] underline underline-offset-4 hover:opacity-60" href="/embroidery?colour={product.id}">Custom embroidery</a>
 
 		<div class="flex flex-col border-t border-black/10">
 			{#if product.description}

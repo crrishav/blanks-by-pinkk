@@ -71,6 +71,7 @@
 
 	<nav aria-label="Customer care">
 		<ul class="flex flex-col gap-1.5 md:items-end">
+			<li><a class="hover:opacity-60" href="/embroidery">Custom embroidery</a></li>
 			{#each shopPolicies as { href, label } (href)}
 				<li><a class="capitalize hover:opacity-60" {href}>{label.toLowerCase()}</a></li>
 			{/each}

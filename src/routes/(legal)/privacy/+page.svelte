@@ -23,6 +23,11 @@
 		a working, secure website.
 	</li>
 	<li>
+		<strong>Embroidery requests:</strong> your name, email address, phone number if you give it,
+		what you want made and any artwork you upload, used to prepare a quote. Our lawful basis is
+		taking steps you ask for before a contract.
+	</li>
+	<li>
 		<strong>Messages you send us:</strong> your name, email address and what you write, used to
 		answer you. Our lawful basis is our legitimate interest in replying, or taking steps you ask for
 		before a contract.
@@ -43,7 +48,9 @@
 	Cloudflare, Inc., a company in the United States, hosts this website. It handles visitor data to provide
 	and secure the service, as described in its
 	<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>. Our email
-	provider handles messages you send us. We may also share data where the law requires it.
+	provider handles messages you send us. Embroidery requests go to our workshop, Kazi Manufacturing
+	in Kathmandu, Nepal, which prepares quotes and makes the garments; this transfer is necessary for
+	the steps you ask us to take. We may also share data where the law requires it.
 </p>
 
 <h2>Transfers outside the UK</h2>
