@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import lace from '../assets/lace-blue.webp';
+	import lace from '../assets/lace-mono.webp';
 	import { PROMO_CODE, PROMO_PERCENT } from '../promo.js';
 
 	const SEEN = 'promo-seen';
@@ -86,7 +86,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="promo-title"
-			class="relative aspect-[672/1000] w-[min(360px,88vw,58svh)] bg-[#0a0ad0] bg-cover bg-center text-white shadow-[0_30px_70px_rgba(0,0,0,.5)] outline-none"
+			class="relative aspect-[672/1000] w-[min(360px,88vw,58svh)] bg-black bg-cover bg-center text-white shadow-[0_30px_70px_rgba(0,0,0,.5)] outline-none"
 			style:background-image="url({lace})"
 		>
 			<button class="absolute top-1.5 right-2.5 text-2xl leading-none [text-shadow:0_1px_4px_rgba(0,0,0,.6)]" aria-label="Close" onclick={close}>×</button>
@@ -97,7 +97,7 @@
 
 				{#if revealed}
 					<button
-						class="mt-1 border border-white px-4 py-2 text-[13px] tracking-[0.18em] hover:bg-white hover:text-[#0a0ad0]"
+						class="mt-1 border border-white px-4 py-2 text-[13px] tracking-[0.18em] hover:bg-white hover:text-black"
 						onclick={copy}
 						aria-label="Copy code {PROMO_CODE}"
 					>
@@ -117,7 +117,7 @@
 							class="w-full border-0 border-b border-white/80 bg-transparent py-1.5 text-center text-[13px] text-white outline-none placeholder:text-white/55"
 						/>
 						<input class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" bind:value={hp} />
-						<button class="border border-white px-4 py-1.5 text-[10.5px] tracking-[0.12em] uppercase hover:bg-white hover:text-[#0a0ad0] disabled:opacity-50" disabled={busy}>
+						<button class="border border-white px-4 py-1.5 text-[10.5px] tracking-[0.12em] uppercase hover:bg-white hover:text-black disabled:opacity-50" disabled={busy}>
 							Get the code
 						</button>
 						{#if problem}<p class="text-[11px]" role="alert">{problem}</p>{/if}

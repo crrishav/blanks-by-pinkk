@@ -33,8 +33,8 @@ current design. The original covers the shop and product pages; other pages use 
 
 ## Welcome discount
 
-The new design shows a popup a few seconds into a visitor's first visit, on the blue lace frame
-from virli, offering 10% off the first order with the code in `src/lib/promo.js` (PINKK10). It
+The new design shows a popup a few seconds into a visitor's first visit, on virli's lace frame
+in black and white, offering 10% off the first order with the code in `src/lib/promo.js` (PINKK10). It
 shows once per browser. When email sign-ups are switched on it asks for an email first. Before
 checkout opens, create the code in Stripe: a 10% coupon with a promotion code `PINKK10`, limited to
 first-time orders and one use per customer.
