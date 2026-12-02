@@ -4,6 +4,7 @@
 	import { look } from '../../lib/look.svelte.js';
 	import Header from '../../lib/components/Header.svelte';
 	import Cart from '../../lib/components/Cart.svelte';
+	import PromoPopup from '../../lib/components/PromoPopup.svelte';
 	import OriginalLayout from '../../lib/original/Layout.svelte';
 
 	let { children } = $props();
@@ -29,5 +30,6 @@
 		{#if bagOpen}
 			<Cart onclose={() => history.back()} />
 		{/if}
+		<PromoPopup />
 	</div>
 {/if}
