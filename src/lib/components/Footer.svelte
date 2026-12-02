@@ -39,7 +39,7 @@
 	}
 </script>
 
-<footer class="mt-24 grid gap-10 border-t border-black/10 px-4 pt-8 pb-10 text-[12px] md:grid-cols-[1fr_auto] md:px-6">
+<footer class="mt-24 grid gap-10 border-t border-black/15 px-4 pt-8 pb-10 text-[12px] md:grid-cols-[1fr_auto] md:px-6">
 	{#if signupOpen}
 		<section class="flex max-w-sm flex-col gap-3" aria-labelledby="signup-title">
 			<h2 id="signup-title">Newsletter</h2>

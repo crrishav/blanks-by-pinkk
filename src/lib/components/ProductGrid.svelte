@@ -18,7 +18,7 @@
 	{#each items as product, i (product.id)}
 		<li>
 			<a class="group block" href="/products/{product.slug}">
-				<span class="relative block aspect-[4/5] w-full bg-[#f3f3f1]">
+				<span class="relative block aspect-[4/5] w-full">
 					<!-- The second photo is the back view, shown on hover or keyboard focus. -->
 					{#each product.images.slice(0, backs ? 2 : 1) as image, side (side)}
 						<img
