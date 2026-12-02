@@ -1,7 +1,7 @@
 # Blanks By Pinkk
 
-A storefront modelled on yeezy.com, built with SvelteKit and Tailwind.
-It is not affiliated with YZY. Online checkout stays closed until a live Stripe key is set.
+A storefront built with SvelteKit and Tailwind: white pages, a text menu, a product grid on
+light tiles, product pages with the photos beside a fixed panel, and the bag in a side panel. Online checkout stays closed until a live Stripe key is set.
 
 ```sh
 npm install
@@ -27,7 +27,7 @@ the script.
 `media/background-original.mp4` is the source. `scripts/build-video.sh` writes the
 copies in `src/lib/assets/video/`: wide and phone (9:16), each as AV1 and H.264, plus
 a still image. The loop trims two repeated end frames and there is no sound track. How
-strongly the video shows is the `opacity` class in `Background.svelte`.
+The video is the banner at the top of the shop page (`Hero.svelte`).
 
 ## Loading
 
@@ -37,11 +37,9 @@ motion or data saving get the still image instead of the video.
 
 ## Going back
 
-The `<` buttons return to where the visitor came from, using `src/lib/history.js`; visitors
-who landed straight on a page go to the shop. The cart and colour views are history entries
-of their own. Switching between policies from their bottom menu replaces the entry, so one
-step back leaves the policy pages. Grid and cart scroll positions and the product photo
-are restored on the way back.
+The bag is a history entry of its own, so the browser's Back button closes it. Switching
+between policies from their bottom menu replaces the entry, so one step back leaves the policy
+pages. Picking another colour on a product page replaces the entry too.
 
 ## Policy pages
 
@@ -139,9 +137,6 @@ number (WEB-...) is written onto the Stripe payment, where the order tracker sho
 The whole site uses Questrial (SIL Open Font License), bundled through
 `@fontsource/questrial`. It comes in regular weight only.
 
-## Layout
+## Newsletter
 
-The layout follows screenshots of the original taken on 2026-11-30. The product
-information panel, mobile product page, mobile zoom and page transitions were not
-captured and are approximated. The original's checkout form
-(express pay, contact, address and card fields) is not copied; Stripe's page does that job.
+The sign-up sits in the footer and appears only once sign-ups are stored (see Email sign-ups).
