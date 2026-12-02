@@ -80,13 +80,12 @@ test('sign up, buy, track and dispatch', async () => {
 
 	await page.goto(SHOP);
 	await page.getByLabel('Email address').fill('Fan@Example.com');
-	await page.getByRole('button', { name: 'NEXT' }).click();
+	await page.getByRole('button', { name: 'Subscribe' }).click();
 	await page.getByText('You are on the list').waitFor();
 
 	await page.goto(`${SHOP}/products/hd-01-black`);
-	await page.getByRole('button', { name: 'Select size' }).click();
 	await page.getByRole('button', { name: 'Size 2' }).click();
-	await page.getByRole('button', { name: 'Cart' }).click();
+	await page.getByRole('button', { name: 'Add to bag' }).click();
 	await page.getByRole('button', { name: 'Checkout' }).click();
 	await page.getByText('Thank you for your order').waitFor();
 

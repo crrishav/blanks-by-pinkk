@@ -127,7 +127,7 @@ write, Charges read and Balance transactions read.
 
 ## Email sign-ups
 
-The "Receive website updates" box keeps addresses in a KV namespace and shows them in the
+The newsletter sign-up in the footer keeps addresses in a KV namespace and shows them in the
 tracker. It is hidden until the namespace exists:
 
 ```sh
