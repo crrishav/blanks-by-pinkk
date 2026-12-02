@@ -59,8 +59,7 @@
 	});
 </script>
 
-<!-- Behind every shop page, faded so black text and products stay readable over the strokes. -->
-<div class="pointer-events-none fixed inset-0 -z-10 opacity-45" aria-hidden="true">
+<section class="relative h-[26svh] w-full overflow-hidden md:h-[34svh]" aria-label="Blanks By Pinkk">
 	<!-- The video's first frame, shown until the video itself is playing. -->
 	<picture>
 		<source media={PHONE} srcset={phoneStill} />
@@ -77,5 +76,6 @@
 		preload="none"
 		disablepictureinpicture
 		tabindex="-1"
+		aria-hidden="true"
 	></video>
-</div>
+</section>
