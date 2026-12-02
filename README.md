@@ -75,6 +75,8 @@ site, set a live key with `npx wrangler secret put STRIPE_SECRET_KEY`.
 Before setting a live key:
 
 - Make a test payment from start to finish.
+- Add the seller's name and a geographic address (a business address service is fine) to
+  `src/lib/business.js`; UK distance-selling rules need both shown before taking orders.
 - Replace the placeholder prices and sizes in the catalogue. Stock is not tracked.
 - Update the Terms, Privacy and Delivery pages, which still say no orders are taken.
 - The back link on Stripe's page goes to the home page with the cart closed

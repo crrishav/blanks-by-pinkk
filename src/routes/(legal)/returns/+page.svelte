@@ -1,4 +1,5 @@
 <script>
+	import { business } from '../../../lib/business.js';
 	import Detail from '../../../lib/components/Detail.svelte';
 </script>
 
@@ -18,8 +19,9 @@
 </p>
 <ol>
 	<li>
-		Tell us you are cancelling, by email to <Detail name="email" /> or by post to
-		<Detail name="address" />. You can use the form below, but you do not have to.
+		Tell us you are cancelling, by email to <Detail name="email" />{#if business.address}
+			or by post to <Detail name="address" />{/if}. You can use the form below, but you do not
+		have to.
 	</li>
 	<li>Send the items back within 14 days of telling us.</li>
 	<li>Return postage: <Detail name="returnPostage" />.</li>
@@ -63,7 +65,8 @@
 <h2>Cancellation form</h2>
 <blockquote>
 	<p>
-		To <Detail name="legalName" />, <Detail name="address" />, <Detail name="email" />:
+		To {business.legalName ?? business.tradingName}{#if business.address}, <Detail name="address" />{/if},
+		<Detail name="email" />:
 	</p>
 	<p>
 		I/We [*] hereby give notice that I/We [*] cancel my/our [*] contract of sale of the following

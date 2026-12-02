@@ -12,10 +12,14 @@
 <dl>
 	<dt>Trading name</dt>
 	<dd><Detail name="tradingName" /></dd>
-	<dt>Business name</dt>
-	<dd><Detail name="legalName" /></dd>
-	<dt>Address</dt>
-	<dd><Detail name="address" /></dd>
+	{#if business.legalName}
+		<dt>Business name</dt>
+		<dd><Detail name="legalName" /></dd>
+	{/if}
+	{#if business.address}
+		<dt>Address</dt>
+		<dd><Detail name="address" /></dd>
+	{/if}
 	<dt>Email</dt>
 	<dd><Detail name="email" /></dd>
 	{#if business.phone}

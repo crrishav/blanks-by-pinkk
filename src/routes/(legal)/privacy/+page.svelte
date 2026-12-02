@@ -1,4 +1,5 @@
 <script>
+	import { business } from '../../../lib/business.js';
 	import Detail from '../../../lib/components/Detail.svelte';
 </script>
 
@@ -7,8 +8,10 @@
 <h1>Privacy Policy</h1>
 <p>
 	This explains how personal data is handled under the UK General Data Protection Regulation and the
-	Data Protection Act 2018. The data controller is <Detail name="legalName" /> of
-	<Detail name="address" />. Contact us about privacy at <Detail name="email" />.
+	Data Protection Act 2018. The data controller is {#if business.legalName}<Detail
+			name="legalName"
+		/>, trading as {/if}Blanks By Pinkk{#if business.address}, of <Detail name="address" />{/if}.
+	Contact us about privacy at <Detail name="email" />.
 </p>
 
 <h2>What we collect, and why</h2>

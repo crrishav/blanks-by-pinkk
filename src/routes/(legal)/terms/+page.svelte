@@ -1,4 +1,5 @@
 <script>
+	import { business } from '../../../lib/business.js';
 	import Detail from '../../../lib/components/Detail.svelte';
 </script>
 
@@ -6,8 +7,9 @@
 
 <h1>Terms and Conditions</h1>
 <p>
-	This website is run by <Detail name="legalName" />, trading as Blanks By Pinkk, of
-	<Detail name="address" />. By using it you agree to these terms.
+	This website is run by {#if business.legalName}<Detail name="legalName" />, trading as
+	{/if}Blanks By Pinkk{#if business.address}, of <Detail name="address" />{/if}. By using it you
+	agree to these terms.
 </p>
 
 <h2>Orders</h2>

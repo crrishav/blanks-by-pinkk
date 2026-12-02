@@ -5,10 +5,12 @@
  */
 export const business = {
 	tradingName: 'Blanks By Pinkk',
-	/** Your own name if you are a sole trader, or the registered company name. */
-	legalName: 'Finn Jamie Kazeminy Mackay',
-	/** A real geographic address, not only a PO box. */
-	address: '507 Television Centre, Wood Lane, London W12 7FT',
+	/**
+	 * Optional while no orders are taken. UK distance-selling rules need the seller's name and a
+	 * geographic address (a business address service is fine) shown before checkout opens.
+	 */
+	legalName: null,
+	address: null,
 	email: 'hello@blanksbypinkk.com',
 	/** Optional. */
 	phone: null,
