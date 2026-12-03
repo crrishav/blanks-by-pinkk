@@ -24,6 +24,8 @@
 		{ "pattern": "blanksbypinkk.com", "custom_domain": true },
 		{ "pattern": "www.blanksbypinkk.com", "custom_domain": true }
 	],
+	// Email sign-ups from the footer and the welcome popup (see worker/signups.js).
+	"kv_namespaces": [{ "binding": "SIGNUPS", "id": "59bf1cd0ffaa4dc2a10c84cfe7e296fd" }],
 	"workers_dev": false,
 	"preview_urls": false
 }
