@@ -28,14 +28,25 @@
 		taking steps you ask for before a contract.
 	</li>
 	<li>
+		<strong>Orders:</strong> your name, email address, delivery address, phone number if you give
+		it, and what you bought. We use this to make, send and support your order. Our lawful basis is
+		performing our contract with you. We keep order records to meet tax law, which is also a
+		lawful basis. Card details are entered on Stripe's page and never reach us.
+	</li>
+	<li>
+		<strong>Email updates:</strong> if you sign up, your email address and when you signed up, used
+		to send you news about new pieces and restocks. Our lawful basis is your consent. You can
+		unsubscribe at any time by replying to any of our emails or writing to <Detail name="email" />,
+		and we then delete your address from the list.
+	</li>
+	<li>
 		<strong>Messages you send us:</strong> your name, email address and what you write, used to
 		answer you. Our lawful basis is our legitimate interest in replying, or taking steps you ask for
 		before a contract.
 	</li>
 </ul>
 <p>
-	We do not take orders or payments yet. The email sign-up box on the shop does not send or save
-	what you type. We use no advertising or analytics trackers, we do not sell personal data, and we
+	We use no advertising or analytics trackers, we do not sell personal data, and we
 	make no automated decisions about you. We will update this policy before any of that changes.
 </p>
 <p>
@@ -48,22 +59,28 @@
 	Cloudflare, Inc., a company in the United States, hosts this website. It handles visitor data to provide
 	and secure the service, as described in its
 	<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>. Our email
-	provider handles messages you send us. Embroidery requests go to our workshop, Kazi Manufacturing
-	in Kathmandu, Nepal, which prepares quotes and makes the garments; this transfer is necessary for
-	the steps you ask us to take. We may also share data where the law requires it.
+	provider handles messages you send us. Stripe processes payments, as described in its
+	<a href="https://stripe.com/gb/privacy" rel="noopener">privacy policy</a>. Our garments are made
+	by our workshop, Kazi Manufacturing in Kathmandu, Nepal, which receives the order or embroidery
+	request details and delivery address it needs to quote for, make and send your order. We may
+	also share data where the law requires it.
 </p>
 
 <h2>Transfers outside the UK</h2>
 <p>
 	Data processed by Cloudflare may be transferred to the United States and other countries.
 	Cloudflare states that it is certified under the UK Extension to the EU-US Data Privacy Framework, which UK law recognises as
-	giving adequate protection to certified organisations.
+	giving adequate protection to certified organisations. Stripe also transfers data to the United
+	States under the same framework and contract terms approved for UK transfers. Order details sent to
+	Kazi Manufacturing in Nepal are transferred because it is necessary to perform our contract with
+	you.
 </p>
 
 <h2>How long we keep it</h2>
 <p>
 	Messages are kept for as long as needed to deal with them and any follow-up, normally no more than
-	two years, unless the law requires longer. Hosting logs are kept for the periods set by Cloudflare.
+	two years, unless the law requires longer. Order records are kept for six years after the end of
+	the tax year of the order, as UK tax law requires. Email sign-ups are kept until you unsubscribe. Hosting logs are kept for the periods set by Cloudflare.
 </p>
 
 <h2>Your rights</h2>

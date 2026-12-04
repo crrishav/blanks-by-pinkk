@@ -5,8 +5,6 @@
 <svelte:head><title>Delivery | Blanks By Pinkk</title></svelte:head>
 
 <h1>Delivery</h1>
-<p>Online checkout is not open yet. This is how delivery will work for orders we accept.</p>
-
 <h2>Where, how much and how long</h2>
 <dl>
 	<dt>We deliver to</dt>
