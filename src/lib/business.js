@@ -9,8 +9,8 @@ export const business = {
 	 * Optional while no orders are taken. UK distance-selling rules need the seller's name and a
 	 * geographic address (a business address service is fine) shown before checkout opens.
 	 */
-	legalName: null,
-	address: null,
+	legalName: 'Finn Mackay',
+	address: '101 Wood Lane, London [postcode]',
 	email: 'hello@blanksbypinkk.com',
 	/** Optional. */
 	phone: null,
