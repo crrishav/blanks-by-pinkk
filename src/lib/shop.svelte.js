@@ -33,7 +33,7 @@ export function openView(state) {
 export function loadCart() {
 	try {
 		const saved = JSON.parse(localStorage.getItem(CART_KEY) ?? '[]');
-		shop.cart = saved.filter((line) => getProduct(line.id) && line.qty > 0);
+		shop.cart = saved.filter((line) => getProduct(line.id)?.sizes.some((s) => s.size === line.size) && line.qty > 0);
 	} catch {
 		shop.cart = [];
 	}

@@ -14,18 +14,18 @@
 			],
 			"sizes": [
 				{
-					"size": "1",
-					"sku": "HD-01-BURGUNDY-1",
+					"size": "M",
+					"sku": "HD-01-BURGUNDY-M",
 					"soldOut": false
 				},
 				{
-					"size": "2",
-					"sku": "HD-01-BURGUNDY-2",
+					"size": "L",
+					"sku": "HD-01-BURGUNDY-L",
 					"soldOut": false
 				},
 				{
-					"size": "3",
-					"sku": "HD-01-BURGUNDY-3",
+					"size": "XL",
+					"sku": "HD-01-BURGUNDY-XL",
 					"soldOut": false
 				}
 			],
@@ -45,18 +45,18 @@
 			],
 			"sizes": [
 				{
-					"size": "1",
-					"sku": "HD-01-BROWN-1",
+					"size": "M",
+					"sku": "HD-01-BROWN-M",
 					"soldOut": false
 				},
 				{
-					"size": "2",
-					"sku": "HD-01-BROWN-2",
+					"size": "L",
+					"sku": "HD-01-BROWN-L",
 					"soldOut": false
 				},
 				{
-					"size": "3",
-					"sku": "HD-01-BROWN-3",
+					"size": "XL",
+					"sku": "HD-01-BROWN-XL",
 					"soldOut": false
 				}
 			],
@@ -76,18 +76,18 @@
 			],
 			"sizes": [
 				{
-					"size": "1",
-					"sku": "HD-01-BLACK-1",
+					"size": "M",
+					"sku": "HD-01-BLACK-M",
 					"soldOut": false
 				},
 				{
-					"size": "2",
-					"sku": "HD-01-BLACK-2",
+					"size": "L",
+					"sku": "HD-01-BLACK-L",
 					"soldOut": false
 				},
 				{
-					"size": "3",
-					"sku": "HD-01-BLACK-3",
+					"size": "XL",
+					"sku": "HD-01-BLACK-XL",
 					"soldOut": false
 				}
 			],
@@ -107,18 +107,18 @@
 			],
 			"sizes": [
 				{
-					"size": "1",
-					"sku": "HD-01-GREY-1",
+					"size": "M",
+					"sku": "HD-01-GREY-M",
 					"soldOut": false
 				},
 				{
-					"size": "2",
-					"sku": "HD-01-GREY-2",
+					"size": "L",
+					"sku": "HD-01-GREY-L",
 					"soldOut": false
 				},
 				{
-					"size": "3",
-					"sku": "HD-01-GREY-3",
+					"size": "XL",
+					"sku": "HD-01-GREY-XL",
 					"soldOut": false
 				}
 			],
